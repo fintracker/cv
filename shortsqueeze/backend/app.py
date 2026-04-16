@@ -108,6 +108,16 @@ def stock_analysis(symbol):
     )
 
 
+@app.route("/api/debug/finra/<path>")
+def finra_debug(path):
+    """Probe raw FINRA dataset fields — useful for verifying field names."""
+    try:
+        rows = finra.probe_fields(f"/{path}", limit=2)
+        return jsonify({"path": f"/{path}", "sample": rows})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
 @app.route("/api/stock/<symbol>/short-volume")
 def stock_short_volume(symbol):
     """Daily reported short sale volume (different from bi-monthly short interest)."""

@@ -23,7 +23,7 @@ def get_price_history(
     start = start_date or (dt.date.today() - dt.timedelta(days=365 * 3)).isoformat()
     try:
         ticker = yf.Ticker(symbol)
-        hist = ticker.history(start=start, end=end, auto_adjust=False)
+        hist = ticker.history(start=start, end=end)
     except Exception as e:
         log.warning("yfinance history failed for %s: %s", symbol, e)
         return []
@@ -31,13 +31,15 @@ def get_price_history(
         return []
 
     hist = hist.reset_index()
+    # Date may be timezone-aware; normalise to plain date string
+    hist["_date_str"] = hist["Date"].dt.strftime("%Y-%m-%d")
     hist["pct_change"] = hist["Close"].pct_change() * 100
 
     out = []
     for _, row in hist.iterrows():
         out.append(
             {
-                "date": row["Date"].strftime("%Y-%m-%d"),
+                "date": row["_date_str"],
                 "open": float(row["Open"]),
                 "high": float(row["High"]),
                 "low": float(row["Low"]),
