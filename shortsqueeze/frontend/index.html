@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Short Squeeze Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Short Squeeze Analyzer</h1>
+    <p class="subtitle">Russell 3000 · FINRA short interest · price &amp; volume signals</p>
+  </header>
+
+  <section class="controls">
+    <div class="field">
+      <label for="symbol">Symbol</label>
+      <input id="symbol" type="text" placeholder="AAPL, GME, TSLA..." autocomplete="off" />
+      <ul id="suggestions" class="suggestions"></ul>
+    </div>
+    <div class="field">
+      <label for="start">Start date</label>
+      <input id="start" type="date" />
+    </div>
+    <div class="field">
+      <label for="end">End date</label>
+      <input id="end" type="date" />
+    </div>
+    <button id="analyze">Analyze</button>
+  </section>
+
+  <section id="summary" class="summary hidden">
+    <div class="card">
+      <h3>Company</h3>
+      <div id="company-info"></div>
+    </div>
+    <div class="card">
+      <h3>Next-report prediction</h3>
+      <div id="prediction"></div>
+    </div>
+  </section>
+
+  <section id="charts" class="charts hidden">
+    <div class="chart-wrap">
+      <h3>Price &amp; Volume</h3>
+      <canvas id="priceChart"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <h3>Daily % Change</h3>
+      <canvas id="pctChart"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <h3>Short Interest Over Time</h3>
+      <canvas id="shortChart"></canvas>
+    </div>
+  </section>
+
+  <section id="short-table-wrap" class="hidden">
+    <h3>FINRA Short Interest Reports</h3>
+    <div class="table-scroll">
+      <table id="short-table">
+        <thead>
+          <tr>
+            <th>Settlement</th>
+            <th>Short Interest</th>
+            <th>Prev Short</th>
+            <th>Δ vs Prev</th>
+            <th>Δ % vs Prev</th>
+            <th>% of Float</th>
+            <th>% of Outstanding</th>
+            <th>Days to Cover</th>
+            <th>Avg Daily Vol</th>
+            <th>Vol Since Prev Report</th>
+            <th>Price Δ % Since Prev</th>
+            <th>Signal</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div id="status" class="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
